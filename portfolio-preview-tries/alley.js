@@ -21,6 +21,9 @@ const work = document.querySelector("#work");
 const paper = document.querySelector("#neck-rehabilitation");
 const island = paper.querySelector("video");
 const projectLink = work.querySelector(".view-project");
+const otherProjects = document.querySelector("#other-projects-link");
+const projectsDialog = document.querySelector("#projects-dialog");
+const projectsList = projectsDialog.querySelector(".projects-list");
 const talk = document.querySelector("#play-talk");
 const projectMotion = document.querySelectorAll(".project-motion");
 const canvas = document.querySelector("#static");
@@ -378,8 +381,37 @@ function switchChannel(swap, done) {
   cut.frame = requestAnimationFrame(draw);
 }
 
+// Keep Work behind the dialog and let the browser Back button dismiss it.
+otherProjects.addEventListener("click", event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  history.pushState({fromWork: true}, "", otherProjects.hash);
+  navigate(true);
+});
+
+function dismissProjects() {
+  if (history.state?.fromWork) {
+    history.back();
+  } else {
+    // A shared link might have opened the dialog in a brand new tab.
+    history.replaceState(null, "", "#work");
+    navigate(true);
+  }
+}
+document.querySelector("#projects-close").addEventListener("click", dismissProjects);
+projectsDialog.addEventListener("cancel", event => {
+  event.preventDefault();
+  dismissProjects();
+});
+projectsDialog.addEventListener("click", event => {
+  if (event.target === projectsDialog) dismissProjects();
+});
+
 function navigate(moveFocus) {
   delete document.body.dataset.look;
+  const showProjects = location.hash === otherProjects.hash;
+  const wasProjects = projectsDialog.open;
+  if (wasProjects && !showProjects) projectsDialog.close();
   const wasAbout = !about.hidden;
   const wasWork = !work.hidden;
   const wasPaper = !paper.hidden;
@@ -387,7 +419,7 @@ function navigate(moveFocus) {
   if (location.hash === "#contact") history.replaceState(null, "", contactLink.hash);
   const target = [about, ...chapters].find(item => location.hash === "#" + item.id);
   about.hidden = !target;
-  work.hidden = location.hash !== "#work";
+  work.hidden = location.hash !== "#work" && !showProjects;
   paper.hidden = location.hash !== "#neck-rehabilitation";
   landing.hidden = Boolean(target) || !work.hidden || !paper.hidden;
   preparePage(target ? about : !work.hidden ? work : !paper.hidden ? paper : landing);
@@ -408,8 +440,16 @@ function navigate(moveFocus) {
   window.scrollTo(0, 0);
   if (!work.hidden) {
     returnFocus = workLink;
+    if (moveFocus && showProjects !== wasProjects && enabled) staticBurst(.12);
+    if (showProjects) {
+      document.title = "Other projects | David Perron";
+      preparePage(projectsDialog);
+      projectsDialog.showModal();
+      projectsList.scrollTop = 0;
+      return;
+    }
     document.title = "Work | David Perron";
-    const focus = wasPaper ? projectLink : work.querySelector("h1");
+    const focus = wasProjects ? otherProjects : wasPaper ? projectLink : work.querySelector("h1");
     if (moveFocus) focus.focus({preventScroll: true});
     return;
   }
@@ -669,6 +709,10 @@ document.addEventListener("visibilitychange", updateMotion);
 window.addEventListener("hashchange", () => {
   if (channel) cancelChannel();
   if (walking) clearPassage();
+  if (projectsDialog.open) {
+    navigate(true);
+    return;
+  }
   const fromTV = !work.hidden && location.hash === projectLink.hash;
   const toTV = !paper.hidden && location.hash === "#work";
   if (enabled && (fromTV || toTV)) {
@@ -682,7 +726,7 @@ window.addEventListener("hashchange", () => {
   }
 });
 window.addEventListener("keydown", event => {
-  if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+  if (projectsDialog.open || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
   if (walking || channel) {
     if (event.key === "Escape") skipTransition();
     return;

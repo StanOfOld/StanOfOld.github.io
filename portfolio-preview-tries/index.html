@@ -10,11 +10,11 @@
   <link rel="stylesheet" href="alley.css?v=site4">
   <link rel="stylesheet" href="about.css?v=mobile2">
   <link rel="stylesheet" data-href="logos.css">
-  <link rel="stylesheet" href="work.css?v=site4">
+  <link rel="stylesheet" href="work.css?v=projects1">
   <script src="desk.js?v=mobile2" defer></script>
   <script src="ambience.js?v=site4" defer></script>
   <script src="rain.js?v=mobile2" defer></script>
-  <script src="alley.js?v=site4" defer></script>
+  <script src="alley.js?v=projects1" defer></script>
 </head>
 <body>
   <div class="alley" aria-hidden="true">
@@ -80,8 +80,54 @@
       <h1 tabindex="-1">VR neck <br>rehabilitation</h1>
       <p class="venue">IEEE ISMAR 2026</p>
       <a class="view-project" href="#neck-rehabilitation">View project <span aria-hidden="true">→</span></a>
+      <a id="other-projects-link" href="#other-projects" aria-haspopup="dialog" aria-controls="projects-dialog">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/>
+        </svg>
+        Other projects
+      </a>
     </div>
   </div>
+  <dialog id="projects-dialog" aria-labelledby="projects-title">
+    <div class="projects-bar">
+      <h2 id="projects-title">Other projects <small>(4)</small></h2>
+      <button type="button" id="projects-close" autofocus>Close <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="projects-list" tabindex="0" role="region" aria-labelledby="projects-title">
+      <article>
+        <img data-src="media/terrain.webp" width="991" height="610" alt="A generated mountain range with blue water filling the valleys and terrain settings in the corner.">
+        <div>
+          <span>01 &nbsp; / &nbsp; Computer graphics</span>
+          <h3>Procedural terrain</h3>
+          <p>I used Perlin noise to set the height of each point on a grid. You can fly over the landscape, raise the water level and switch between shaders to see how the mesh becomes a mountain range.</p>
+        </div>
+      </article>
+      <article>
+        <img data-src="media/hands-free.webp" width="1252" height="703" loading="lazy" alt="A curved pointer marks a teleport destination on the floor of a VR test room.">
+        <div>
+          <span>02 &nbsp; / &nbsp; VR interaction</span>
+          <h3>Hands-free VR controls</h3>
+          <p>Look at a spot and nod to teleport there. I paired head gestures with voice commands so players can move around, turn, pick up objects and throw them without holding a controller.</p>
+        </div>
+      </article>
+      <article>
+        <img data-src="media/dailyrehab.webp" width="550" height="448" loading="lazy" alt="The player's view across a shop counter toward a virtual cashier and a row of bottles.">
+        <div>
+          <span>03 &nbsp; / &nbsp; Virtual reality</span>
+          <h3>DailyRehab VR</h3>
+          <p>In this VR exercise, you’re a customer at a checkout counter. The challenge is to follow a conversation with the cashier while distractions in the shop compete for your attention.</p>
+        </div>
+      </article>
+      <article>
+        <img data-src="media/health-companion.webp" width="1542" height="766" loading="lazy" alt="Four screens from the mobile prototype showing sign-in, reminders, a menu and doctor contacts.">
+        <div>
+          <span>04 &nbsp; / &nbsp; Interface design</span>
+          <h3>Health Companion</h3>
+          <p>My team and I designed a Figma prototype for people juggling medications and appointments. We put both kinds of reminders on the home screen and kept doctors’ contact details one menu away.</p>
+        </div>
+      </article>
+    </div>
+  </dialog>
   <article id="neck-rehabilitation" aria-labelledby="paper-title" hidden>
     <div class="island" aria-hidden="true">
       <video muted loop playsinline preload="none" data-clip="coastal-dream" data-poster="media/coastal-poster.webp"></video>

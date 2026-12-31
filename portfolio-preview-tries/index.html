@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="David Perron, game and XR developer. Projects, experiments, and contact.">
+  <title>David Perron | Game and XR developer</title>
+  <link rel="stylesheet" href="alley.css?v=site4">
+  <link rel="stylesheet" href="about.css?v=mobile2">
+  <link rel="stylesheet" data-href="logos.css">
+  <link rel="stylesheet" href="work.css?v=site4">
+  <script src="desk.js?v=mobile2" defer></script>
+  <script src="ambience.js?v=site4" defer></script>
+  <script src="rain.js?v=mobile2" defer></script>
+  <script src="alley.js?v=site4" defer></script>
+</head>
+<body>
+  <div class="alley" aria-hidden="true">
+    <div class="frame">
+      <img data-src="media/alley.webp" class="base" alt="" fetchpriority="high">
+      <img data-src="media/door.webp" alt="" id="door" decoding="async">
+      <img data-src="media/pendant.webp" alt="" id="pendant" decoding="async">
+      <img data-src="media/visitors.webp" alt="" id="visitors" decoding="async">
+      <div id="wet">
+        <img class="base" data-src="media/wet-alley.webp" fetchpriority="low" alt="">
+        <img id="wet-door" data-src="media/wet-door.webp" fetchpriority="low" alt="">
+        <img id="wet-pendant" data-src="media/wet-pendant.webp" fetchpriority="low" alt="">
+        <img id="wet-visitors" data-src="media/wet-visitors.webp" fetchpriority="low" alt="">
+      </div>
+      <video id="moths" muted loop playsinline preload="none"></video>
+      <canvas id="rain" width="1536" height="864"></canvas>
+    </div>
+  </div>
+  <div id="passage" aria-hidden="true">
+    <video muted playsinline preload="none"></video>
+    <video muted playsinline preload="none"></video>
+  </div>
+  <canvas id="static" width="640" height="360" aria-hidden="true"></canvas>
+  <button id="skip" type="button" hidden><span>Skip <span aria-hidden="true">→</span></span></button>
+  <main>
+    <header>
+      <h1><a href="#home">David Perron</a></h1>
+      <p>Game &amp; XR developer</p>
+    </header>
+    <nav aria-label="Portfolio" id="home">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#about-contact">Contact</a>
+    </nav>
+    <footer>
+      <button id="sound" class="sound-control" type="button" aria-pressed="false" aria-label="Sound" title="Site sound" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path fill="currentColor" stroke="none" d="M2 9h4l6-5v16l-6-5H2Z"/>
+          <path class="muted" d="m16 9 6 6m0-6-6 6"/>
+          <path class="playing" d="M15.5 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/>
+        </svg>
+        <span>Sound off</span>
+      </button>
+      <button id="motion" type="button" aria-pressed="true" aria-label="Scene motion">
+        <i aria-hidden="true"></i><span>Motion on</span>
+      </button>
+      <button id="replay" type="button" title="Replay window flicker (F)" aria-label="Replay window flicker" aria-keyshortcuts="F">
+        <i aria-hidden="true"></i>
+      </button>
+    </footer>
+  </main>
+  <div id="work" role="main" aria-label="Work" hidden>
+    <div class="receiver" aria-hidden="true">
+      <img data-src="media/receiver.webp" alt="" fetchpriority="low">
+      <div class="tube"></div>
+    </div>
+    <div class="work-controls">
+      <a class="back" href="#home"><span aria-hidden="true">←</span> Menu</a>
+      <button type="button" class="project-motion" aria-pressed="true">Motion on</button>
+    </div>
+    <div class="feature">
+      <p class="eyebrow">Featured paper</p>
+      <h1 tabindex="-1">VR neck <br>rehabilitation</h1>
+      <p class="venue">IEEE ISMAR 2026</p>
+      <a class="view-project" href="#neck-rehabilitation">View project <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <article id="neck-rehabilitation" aria-labelledby="paper-title" hidden>
+    <div class="island" aria-hidden="true">
+      <video muted loop playsinline preload="none" data-clip="coastal-dream" data-poster="media/coastal-poster.webp"></video>
+    </div>
+    <div class="work-controls">
+      <a class="back" href="#work"><span aria-hidden="true">←</span> Work</a>
+      <button type="button" class="project-motion" aria-pressed="true">Motion on</button>
+    </div>
+    <div class="paper-intro">
+      <p class="eyebrow">IEEE ISMAR 2026 &nbsp; / &nbsp; First author</p>
+      <h1 id="paper-title" tabindex="-1">Beyond Score-Based Gamification</h1>
+      <p>Designing Spatiotemporal and Musical Experiences for VR Neck Rehabilitation</p>
+      <a class="read-on" href="#study">Explore the study <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="paper-body" id="study">
+      <section>
+        <h2>When moving your neck feels risky</h2>
+        <div>
+          <p>Imagine being asked to repeat a movement you’re afraid will hurt. For someone living with chronic neck pain, fear of reinjury can make it hard to begin an exercise or keep going. That fear of movement is called kinesiophobia.</p>
+          <p>We wanted to know whether a changing landscape or music could make neck exercises in VR feel less stressful. Could people feel more at ease while still moving accurately?</p>
+        </div>
+      </section>
+      <figure>
+        <div class="coast-strip">
+          <img data-src="media/island-shore.jpg" alt="Morning sun on the palm-lined shore from the player's rock" loading="lazy">
+          <img data-src="media/island-sunset.jpg" alt="The same shoreline at sunset" loading="lazy">
+          <img data-src="media/island-rain.jpg" alt="Rain falling over the island shallows" loading="lazy">
+        </div>
+        <figcaption>Coastal Dream &nbsp; / &nbsp; Views from the player’s rock in Unreal Engine</figcaption>
+      </figure>
+      <section>
+        <h2>One exercise, three kinds of feedback</h2>
+        <div class="conditions">
+          <p>A certified athletic therapist designed the exercise. Seated in a chair overlooking a virtual beach, participants followed a star through six positions calibrated to their range of motion. They held each position for nine seconds and completed the sequence twice.</p>
+          <h3>Score</h3><p>From a rock at sunset, participants could see a running score and how accurately they completed each movement.</p>
+          <h3>Spatiotemporal progression</h3><p>Each completed movement advanced the time of day and changed the weather. After a full sequence, the view faded to gray and reopened elsewhere on the island. Participants saw their score at the end.</p>
+          <h3>Musical interaction</h3><p>Moving between targets played a sequence of bell-like notes over an ambient track. The star pulsed with color in time with the notes.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Which version felt calmer?</h2>
+        <div>
+          <p>Nearly everyone described either the changing island or the music as the most calming experience. For their overall favorite, 12 of 20 participants chose the island, seven chose music and one chose the visible score.</p>
+          <p>Participants reported less distress after all three versions. The biggest drop came with the changing island. We found no statistically significant differences between versions in distress, heart rate or skin conductance.</p>
+          <p>Final exercise scores were similar across versions. Participants did have more difficulty holding a steady position in the musical version.</p>
+          <p>Our volunteers had no diagnosed cervical disorder or persistent neck pain. Whether these designs reduce fear of movement for people with chronic neck pain remains an open question.</p>
+          <a class="paper-link" href="https://arxiv.org/html/2608.01688v1" target="_blank" rel="noopener">Read the paper <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="talk">
+        <h2>ISMAR presentation</h2>
+        <div>
+          <button type="button" id="play-talk" aria-label="Play David Perron’s ISMAR presentation">
+            <img data-src="media/coast.jpg" alt="" loading="lazy"><span>▶ &nbsp; Play talk</span>
+          </button>
+          <button id="close-talk" type="button" hidden>Close talk</button>
+          <a class="paper-link" href="https://youtu.be/TCXBRzgRb_k" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <div class="credits">
+        <p>David Perron, Pascal Spiegler, Haitham Abdel-Salam, Chanelle Montpetit, Gabriel Vigliensoni, Maryse Fortin and Yiming Xiao</p>
+        <a class="back" href="#work"><span aria-hidden="true">←</span> Work</a>
+      </div>
+    </div>
+  </article>
+  <div id="about" role="main" aria-label="About David Perron" hidden>
+    <div class="workspace" aria-hidden="true">
+      <div class="desk">
+        <img data-src="media/files.webp" width="2048" height="1152" alt="">
+        <img data-src="media/files-dim.webp" width="2048" height="1152" alt="" id="lamp-off">
+        <canvas id="insects" width="880" height="540"></canvas>
+      </div>
+    </div>
+    <div class="intro">
+      <div class="about-bar">
+        <a class="back" href="#home"><span aria-hidden="true">←</span> Menu</a>
+        <div class="socials">
+        <button id="desk-motion" type="button" aria-label="Scene motion" aria-pressed="true" title="Pause background motion">
+          <i aria-hidden="true"></i>
+        </button>
+        <a href="mailto:remors54110@gmail.com" aria-label="Email David"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="1.6"/><path d="m3 6 9 7 9-7"/></svg></a>
+        <a href="https://www.linkedin.com/in/david-perron-26191a290/" aria-label="LinkedIn"><i class="logo logo-linkedin" aria-hidden="true"></i></a>
+        <a href="https://github.com/StanOfOld" aria-label="GitHub"><i class="logo logo-github" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="identity">
+        <div class="bio">
+          <div class="eyebrow">About me</div>
+          <h1 tabindex="-1">David Perron</h1>
+          <p class="role">Game &amp; XR developer</p>
+          <p>I build games and virtual reality experiences in Unity and Unreal Engine. I’m a master’s student in computer science at Concordia University, where I study how VR can support rehabilitation.</p>
+          <div class="location">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></svg>
+            Montréal, Québec
+          </div>
+        </div>
+        <div class="portrait">
+          <img data-src="media/cv-headshot.webp" width="1254" height="1254" alt="David Perron" decoding="async">
+        </div>
+      </div>
+    </div>
+    <nav class="jump" aria-label="About sections">
+      <a href="#education"><small>01</small>Education<span aria-hidden="true">↘</span></a>
+      <a href="#experience"><small>02</small>Experience<span aria-hidden="true">↘</span></a>
+      <a href="#skills"><small>03</small>Skills<span aria-hidden="true">↘</span></a>
+      <a href="#about-contact"><small>04</small>Contact<span aria-hidden="true">↘</span></a>
+    </nav>
+    <section class="chapter" id="education">
+      <h2 tabindex="-1"><small>01</small>Education</h2>
+      <div>
+        <article>
+          <div class="date">Expected Winter 2027</div>
+          <h3>Master of Computer Science</h3>
+          <strong>Concordia University · Thesis-based</strong>
+          <p>At Health-X Lab, I study how virtual reality and electroencephalography (EEG) can be used in rehabilitation.</p>
+          <p>My supervisor is Dr. Yiming Xiao.</p>
+        </article>
+        <article>
+          <div class="date">May 2025</div>
+          <h3>Bachelor of Computer Science</h3>
+          <strong>Concordia University · GPA 3.72</strong>
+          <p>My coursework included programming, web programming, and game development.</p>
+        </article>
+      </div>
+    </section>
+    <section class="chapter" id="experience">
+      <h2 tabindex="-1"><small>02</small>Experience</h2>
+      <div>
+        <article>
+          <div class="date">Nov 2024 to Fall 2025</div>
+          <h3>Game Programmer</h3>
+          <strong>Readality</strong>
+          <p>I helped develop a virtual reality application for reading comics. I worked on how readers grab and resize the book and turn its pages with hand gestures. I also worked on an interactive tutorial.</p>
+        </article>
+        <article>
+          <div class="date">Aug 2021 to Dec 2021</div>
+          <h3>Web Designer</h3>
+          <strong>SOS Internship</strong>
+          <p>I designed a WordPress website for a cat rescue organization.</p>
+        </article>
+        <article>
+          <div class="date">Community · 2026</div>
+          <h3>Software Development Lead</h3>
+          <strong>CareXR Hackathon · McGillXR</strong>
+          <p>I was part of the organizing team for CareXR. I hosted the <i>Intro to VR in Unreal Engine</i> workshop.</p>
+        </article>
+        <article>
+          <div class="date">Competition · 2025 and 2026</div>
+          <h3>Ubisoft’s Game Lab Competition</h3>
+          <strong>Concordia University</strong>
+          <p>I took part in the competition twice as a member of Concordia’s team.</p>
+        </article>
+      </div>
+    </section>
+    <section class="chapter" id="skills">
+      <h2 tabindex="-1"><small>03</small>Skills</h2>
+      <div>
+        <div class="skill-set">
+          <h3>Games &amp; XR</h3>
+          <ul>
+            <li><i class="logo logo-unity" aria-hidden="true"></i>Unity</li>
+            <li><i class="logo logo-unrealengine" aria-hidden="true"></i>Unreal Engine</li>
+            <li><i class="logo logo-cplusplus" aria-hidden="true"></i>C++</li>
+            <li><i class="logo logo-csharp" aria-hidden="true"></i>C#</li>
+            <li><i class="logo logo-opengl" aria-hidden="true"></i>OpenGL</li>
+            <li><i class="logo logo-blender" aria-hidden="true"></i>Blender</li>
+          </ul>
+        </div>
+        <div class="skill-set">
+          <h3>Web development</h3>
+          <ul>
+            <li><i class="logo logo-html5" aria-hidden="true"></i>HTML</li>
+            <li><i class="logo logo-css3" aria-hidden="true"></i>CSS</li>
+            <li><i class="logo logo-javascript" aria-hidden="true"></i>JavaScript</li>
+            <li><i class="logo logo-react" aria-hidden="true"></i>React</li>
+            <li><i class="logo logo-nodejs" aria-hidden="true"></i>Node.js</li>
+            <li><i class="logo logo-php" aria-hidden="true"></i>PHP</li>
+            <li><i class="logo logo-flask" aria-hidden="true"></i>Flask</li>
+            <li><i class="logo logo-wordpress" aria-hidden="true"></i>WordPress</li>
+            <li><i class="logo logo-mysql" aria-hidden="true"></i>MySQL</li>
+          </ul>
+        </div>
+        <div class="skill-set">
+          <h3>Machine learning coursework</h3>
+          <ul>
+            <li><i class="logo logo-python" aria-hidden="true"></i>Python</li>
+            <li><i class="logo logo-pytorch" aria-hidden="true"></i>PyTorch</li>
+            <li><i class="logo logo-scikitlearn" aria-hidden="true"></i>scikit-learn</li>
+            <li><i class="logo logo-numpy" aria-hidden="true"></i>NumPy</li>
+            <li><i class="logo logo-pandas" aria-hidden="true"></i>pandas</li>
+          </ul>
+        </div>
+        <div class="skill-set">
+          <h3>Other languages</h3>
+          <ul>
+            <li><i class="logo logo-c" aria-hidden="true"></i>C</li>
+            <li><i class="logo logo-java" aria-hidden="true"></i>Java</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="chapter" id="about-contact">
+      <h2 tabindex="-1"><small>04</small>Contact</h2>
+      <div class="addresses">
+        <p>Montréal, Québec · English, French, and Spanish</p>
+        <a href="mailto:remors54110@gmail.com">remors54110@gmail.com <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/david-perron-26191a290/">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/StanOfOld">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <div class="about-end">
+      <a class="back" href="#home"><span aria-hidden="true">←</span> Menu</a>
+      <a class="back" href="#about">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</body>
+</html>
